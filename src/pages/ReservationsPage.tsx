@@ -18,7 +18,7 @@ export function ReservationsPage() {
           <div className="stack">
             <article className="card note-card">
               <p className="eyebrow">Alternative times</p>
-              <p className="muted">If a slot is unavailable, nearby slots remain visible in the form so you can adjust without starting over. The restaurant contact number is shown in the form for further help.</p>
+              <p className="muted">If a slot is unavailable, nearby slots remain visible in the form so you can adjust without starting over. A contact line is shown below the form for further help.</p>
             </article>
             <article className="card note-card">
               <p className="eyebrow">Accessibility</p>

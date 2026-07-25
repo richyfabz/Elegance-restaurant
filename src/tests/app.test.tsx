@@ -6,6 +6,7 @@ import { App } from '@/App';
 import { CartProvider } from '@/state/cart';
 import { menuItems } from '@/data/menu';
 import { useAuth } from '@/state/auth';
+import { reservationSchema } from '@/schemas/orderSchemas';
 import { hashPassword } from '@/utils/auth';
 
 function renderApp(route = '/') {
@@ -220,6 +221,55 @@ describe('Elegance app', () => {
       { timeout: 10000 },
     );
   }, 10000);
+
+  it('shows the reservation counters and contact guidance', () => {
+    renderApp('/reservations');
+
+    const reservationForm = screen.getByRole('form', { name: /reservation form/i });
+    expect(within(reservationForm).getByText('0 / 100')).toBeInTheDocument();
+    expect(within(reservationForm).getAllByText('0 / 50')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: '+2348032309013' })).toHaveAttribute('href', 'tel:+2348032309013');
+    expect(within(reservationForm).queryByText(/\+234 000 000 0000/)).not.toBeInTheDocument();
+  });
+
+  it('enforces the updated reservation schema limits', () => {
+    const reservationDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const baseReservation = {
+      fullName: 'Bola Adeyemi',
+      phone: '+234 803 111 2222',
+      email: 'bola@example.com',
+      date: reservationDate,
+      time: '12:00',
+      guests: 50,
+      seatingPreference: 'Indoor',
+      occasion: 'No special occasion',
+      otherOccasionDetails: '',
+      branchId: 'victoria-island',
+      accessibilityNeeds: 'Wheelchair access and step-free seating',
+      specialRequest: 'Birthday dessert plate',
+      allergyInformation: 'No peanuts',
+      consent: true,
+    };
+
+    expect(
+      reservationSchema.safeParse({
+        ...baseReservation,
+        accessibilityNeeds: 'a'.repeat(100),
+        specialRequest: 'b'.repeat(50),
+        allergyInformation: 'c'.repeat(50),
+      }).success,
+    ).toBe(true);
+
+    expect(
+      reservationSchema.safeParse({
+        ...baseReservation,
+        guests: 51,
+        accessibilityNeeds: 'a'.repeat(101),
+        specialRequest: 'b'.repeat(51),
+        allergyInformation: 'c'.repeat(51),
+      }).success,
+    ).toBe(false);
+  });
 
   it('renders the 404 page', () => {
     renderApp('/missing-page');

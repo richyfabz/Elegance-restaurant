@@ -41,14 +41,14 @@ export const reservationSchema = z.object({
   email: z.string().email('Enter a valid email address.'),
   date: z.string().min(1, 'Choose a date.'),
   time: z.string().min(1, 'Choose a time.'),
-  guests: z.coerce.number().min(1, 'Choose at least one guest.'),
+  guests: z.coerce.number().min(1, 'Choose at least one guest.').max(50, 'We can accept up to 50 guests online.'),
   seatingPreference: z.string().min(1, 'Choose a seating preference.'),
   occasion: z.enum(occasionOptions),
   otherOccasionDetails: z.string().max(80, 'Keep the extra occasion note to 80 characters or fewer.').optional().or(z.literal('')),
   branchId: z.string().min(1, 'Choose a branch.'),
-  accessibilityNeeds: z.string().max(50, 'Accessibility requests must be 50 characters or fewer.').optional().or(z.literal('')),
-  specialRequest: z.string().optional().or(z.literal('')),
-  allergyInformation: z.string().optional().or(z.literal('')),
+  accessibilityNeeds: z.string().max(100, 'Accessibility requests must be 100 characters or fewer.').optional().or(z.literal('')),
+  specialRequest: z.string().max(50, 'Special requests must be 50 characters or fewer.').optional().or(z.literal('')),
+  allergyInformation: z.string().max(50, 'Allergy information must be 50 characters or fewer.').optional().or(z.literal('')),
   consent: z.literal(true, { errorMap: () => ({ message: 'Consent is required.' }) }),
 }).superRefine((value, context) => {
   if (!isReservationYear(value.date)) {

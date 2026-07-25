@@ -9,6 +9,8 @@ import { getReservationDateBounds, isReservationDateTimeAllowed, isReservationYe
 import { getAvailableSlots, getBranch, getServiceHours } from '@/utils/restaurant';
 import { openMailDraft } from '@/utils/email';
 
+const reservationContactPhone = '+2348032309013';
+
 type ReservationFormValues = {
   fullName: string;
   phone: string;
@@ -64,6 +66,8 @@ export function ReservationForm() {
   const guests = watch('guests');
   const occasion = watch('occasion');
   const accessibilityNeeds = watch('accessibilityNeeds') ?? '';
+  const specialRequest = watch('specialRequest') ?? '';
+  const allergyInformation = watch('allergyInformation') ?? '';
   const selectedBranch = getBranch(branchId);
   const selectedDate = date && isReservationYear(date) ? new Date(`${date}T12:00:00`) : null;
   const serviceHours = selectedDate ? getServiceHours(branchId, selectedDate) : null;
@@ -77,6 +81,8 @@ export function ReservationForm() {
 
   const suggestedSlots = useMemo(() => slots.slice(0, Math.min(slots.length, guests > 8 ? 6 : 8)), [guests, slots]);
   const accessibilityCount = accessibilityNeeds.length;
+  const specialRequestCount = specialRequest.length;
+  const allergyInformationCount = allergyInformation.length;
 
   const onSubmit = handleSubmit(async (values) => {
     if (!isReservationDateTimeAllowed(values.date, values.time)) {
@@ -163,9 +169,9 @@ export function ReservationForm() {
         </label>
         <label className="field">
           <span>Guests</span>
-          <input {...register('guests', { valueAsNumber: true })} type="number" min={1} inputMode="numeric" />
+          <input {...register('guests', { valueAsNumber: true })} type="number" min={1} max={50} inputMode="numeric" />
           {errors.guests ? <small className="field__error">{errors.guests.message}</small> : null}
-          {guests > 20 ? <small className="field__help">Larger groups are welcome; if the table needs extra coordination, the restaurant team can follow up.</small> : null}
+          {guests > 20 ? <small className="field__help">Larger groups are welcome online up to 50 guests; if the table needs extra coordination, the restaurant team can follow up.</small> : null}
         </label>
         <label className="field">
           <span>Seating preference</span>
@@ -209,19 +215,27 @@ export function ReservationForm() {
         </label>
         <label className="field field--full">
           <span>Accessibility needs</span>
-          <textarea {...register('accessibilityNeeds')} rows={2} maxLength={50} aria-describedby="accessibility-needs-counter" />
+          <textarea {...register('accessibilityNeeds')} rows={2} maxLength={100} aria-describedby="accessibility-needs-counter" />
           <small id="accessibility-needs-counter" className="field__help">
-            {accessibilityCount} / 50
+            {accessibilityCount} / 100
           </small>
           {errors.accessibilityNeeds ? <small className="field__error">{errors.accessibilityNeeds.message}</small> : null}
         </label>
         <label className="field field--full">
           <span>Special request</span>
-          <textarea {...register('specialRequest')} rows={3} />
+          <textarea {...register('specialRequest')} rows={3} maxLength={50} aria-describedby="special-request-counter" />
+          <small id="special-request-counter" className="field__help">
+            {specialRequestCount} / 50
+          </small>
+          {errors.specialRequest ? <small className="field__error">{errors.specialRequest.message}</small> : null}
         </label>
         <label className="field field--full">
           <span>Allergy information</span>
-          <textarea {...register('allergyInformation')} rows={2} />
+          <textarea {...register('allergyInformation')} rows={2} maxLength={50} aria-describedby="allergy-information-counter" />
+          <small id="allergy-information-counter" className="field__help">
+            {allergyInformationCount} / 50
+          </small>
+          {errors.allergyInformation ? <small className="field__error">{errors.allergyInformation.message}</small> : null}
         </label>
         <label className="field field--check field--full">
           <input type="checkbox" {...register('consent')} />
@@ -254,7 +268,7 @@ export function ReservationForm() {
         </button>
       </div>
       <p className="form__note muted">
-        If a slot is unavailable, we will show nearby times and the restaurant contact number: {restaurantConfig.phone || 'contact number placeholder'}
+        If a slot is unavailable, we will show nearby times and the restaurant contact number: <a href={`tel:${reservationContactPhone}`}>{reservationContactPhone}</a>
       </p>
     </form>
   );
