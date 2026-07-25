@@ -16,7 +16,7 @@ export function DeliveryPage() {
         />
         <div className="grid-two">
           <article className="card note-card">
-            <h2>Delivery promise</h2>
+            <h2>Delivery details</h2>
             <p className="muted">{restaurantConfig.diningPromise}</p>
           </article>
           <article className="card note-card">
@@ -31,7 +31,7 @@ export function DeliveryPage() {
         <div className="grid-two">
           <article className="card note-card">
             <h2>Hours and fees</h2>
-            <p className="muted">Minimum order and delivery fee logic remain placeholders until commercial rules are finalised.</p>
+            <p className="muted">Minimum order and delivery fee logic remain placeholders until commercial rules are finalised. Delivery timings are estimates and may vary by branch, traffic, and weather.</p>
           </article>
           <article className="card note-card">
             <h2>Special handling</h2>

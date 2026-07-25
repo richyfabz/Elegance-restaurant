@@ -22,7 +22,7 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
       transition={{ duration: motionTokens.durationFast }}
     >
       <button type="button" className="menu-card__image-button" onClick={() => openDetail(item)} aria-label={`View ${item.name}`}>
-        <img src={item.image} alt="" className="menu-card__image" />
+        <img src={item.images[0] ?? item.image} alt="" className="menu-card__image" loading="lazy" decoding="async" />
       </button>
       <div className="menu-card__content stack">
         <div className="cluster menu-card__meta">
@@ -42,7 +42,7 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
           ) : null}
         </div>
         <div className="menu-card__bottom">
-          <strong>{currencyFormatter.format(item.price)}</strong>
+          <strong className="menu-card__price">{currencyFormatter.format(item.price)}</strong>
           <div className="cluster">
             <button className="button button-secondary" type="button" onClick={() => openDetail(item)}>
               <Info size={16} />

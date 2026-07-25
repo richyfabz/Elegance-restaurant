@@ -12,13 +12,13 @@ export function ReservationsPage() {
         <SectionHeading
           eyebrow="Reservations"
           title="Request a table."
-          description="Choose your time, guest count, seating preference, and any special needs. We will never present this request as a confirmed booking."
+          description="Choose your time, guest count, seating preference, and any special needs. Reservations are limited to 2026 and must fall within the next 48 hours."
         />
         <div className="grid-two">
           <div className="stack">
             <article className="card note-card">
               <p className="eyebrow">Alternative times</p>
-              <p className="muted">If a slot is unavailable, nearby slots remain visible in the form so you can adjust without starting over.</p>
+              <p className="muted">If a slot is unavailable, nearby slots remain visible in the form so you can adjust without starting over. The restaurant contact number is shown in the form for further help.</p>
             </article>
             <article className="card note-card">
               <p className="eyebrow">Accessibility</p>

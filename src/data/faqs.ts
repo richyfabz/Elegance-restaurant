@@ -5,7 +5,7 @@ export const deliveryFaqs = [
   },
   {
     question: 'Are delivery fees fixed?',
-    answer: 'Fees are shown as placeholders until the final commercial rules are connected to operations.',
+    answer: 'Fees remain placeholders until the final commercial rules are connected to operations.',
   },
   {
     question: 'Can I request less pepper?',

@@ -20,7 +20,7 @@ export function Header() {
   const currentUser = useAuth((state) => state.currentUser);
   const signOut = useAuth((state) => state.signOut);
   const ui = useUiState();
-  const { openCartDrawer, mobileMenuOpen, openMobileMenu, closeMobileMenu, toggleMobileMenu } = ui;
+  const { openCartDrawer, mobileMenuOpen, openMobileMenu, closeMobileMenu } = ui;
   const [isScrolled, setIsScrolled] = useState(false);
   const [desktopNavOpen, setDesktopNavOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -167,12 +167,7 @@ export function Header() {
             ref={triggerRef}
             className="icon-button site-header__mobile-trigger"
             type="button"
-            onClick={() => {
-              toggleMobileMenu();
-              if (!mobileMenuOpen) {
-                openMobileMenu();
-              }
-            }}
+            onClick={mobileMenuOpen ? closeMobileMenu : openMobileMenu}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}

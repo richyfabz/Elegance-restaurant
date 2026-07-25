@@ -8,12 +8,22 @@ export type MenuItem = {
   price: number;
   category: string;
   image: string;
+  images: string[];
   featured?: boolean;
   available: boolean;
   spiceLevel?: SpiceLevel;
   tags?: string[];
   dietary?: string[];
   sectionNote?: string;
+  options?: MenuOption[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type MenuOption = {
+  id: string;
+  label: string;
+  priceDelta: number;
 };
 
 export type CartLine = {
@@ -64,6 +74,7 @@ export type ReservationPayload = {
   guests: number;
   seatingPreference: string;
   occasion: string;
+  otherOccasionDetails?: string;
   branchId: string;
   accessibilityNeeds?: string;
   specialRequest?: string;

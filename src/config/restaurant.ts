@@ -75,7 +75,7 @@ export const restaurantConfig = {
     { city: 'Lagos', summary: 'Selected areas across the island and mainland.' },
     { city: 'Abuja', summary: 'Core districts with same-day delivery windows.' },
   ],
-  diningPromise: 'Freshly prepared, carefully packed, and served with warm hospitality.',
+  diningPromise: 'Freshly prepared, carefully packed, and offered with warm hospitality where delivery coverage is available.',
 } as const;
 
 export const motionTokens = {

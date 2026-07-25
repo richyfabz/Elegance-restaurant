@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, beforeEach } from 'vitest';
+import { describe, expect, it, beforeEach, vi } from 'vitest';
 import { App } from '@/App';
 import { CartProvider } from '@/state/cart';
 import { menuItems } from '@/data/menu';
@@ -30,7 +30,7 @@ describe('Elegance app', () => {
       expect(heading).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /explore menu/i })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /reserve a table/i })).toBeInTheDocument();
-      expect(screen.queryByText(/demo testimonial/i)).not.toBeInTheDocument();
+      expect(screen.getByText(/demo testimonial/i)).toBeInTheDocument();
     });
   });
 
@@ -113,6 +113,32 @@ describe('Elegance app', () => {
     });
   });
 
+  it('shares a product link with the Web Share API and a clipboard fallback', async () => {
+    const user = userEvent.setup();
+    const shareMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(window.navigator, 'share', { configurable: true, value: shareMock });
+    renderApp('/menu');
+
+    await user.click(screen.getByRole('button', { name: /view gizzard shawarma wrap/i }));
+    await user.click(screen.getByRole('button', { name: /share product/i }));
+
+    await waitFor(() => {
+      expect(shareMock).toHaveBeenCalled();
+    });
+
+    expect(screen.getByText(/share sheet opened/i)).toBeInTheDocument();
+
+    const clipboardMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(window.navigator, 'share', { configurable: true, value: undefined });
+    Object.defineProperty(window.navigator, 'clipboard', { configurable: true, value: { writeText: clipboardMock } });
+
+    await user.click(screen.getByRole('button', { name: /share product/i }));
+
+    await waitFor(() => {
+      expect(clipboardMock).toHaveBeenCalled();
+    });
+  });
+
   it('adds items to the cart and preserves them in local storage', async () => {
     const user = userEvent.setup();
     renderApp('/menu');
@@ -156,7 +182,7 @@ describe('Elegance app', () => {
     await user.type(within(preOrderForm).getByLabelText(/email address/i) as HTMLInputElement, 'ada@example.com');
     const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     fireEvent.change(within(preOrderForm).getByLabelText(/date/i), { target: { value: tomorrow } });
-    await user.selectOptions(within(preOrderForm).getByLabelText(/time/i) as HTMLSelectElement, '10:00');
+    fireEvent.change(within(preOrderForm).getByLabelText(/time/i), { target: { value: '12:00' } });
     await user.click(within(preOrderForm).getByLabelText(/i understand this is a mocked pre-order request/i));
     await user.click(screen.getByRole('button', { name: /submit pre-order request/i }));
 
@@ -181,7 +207,7 @@ describe('Elegance app', () => {
     await user.type(within(reservationForm).getByLabelText(/email address/i) as HTMLInputElement, 'bola@example.com');
     const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     fireEvent.change(within(reservationForm).getByLabelText(/date/i), { target: { value: tomorrow } });
-    await user.selectOptions(within(reservationForm).getByLabelText(/time/i) as HTMLSelectElement, '10:00');
+    fireEvent.change(within(reservationForm).getByLabelText(/time/i), { target: { value: '12:00' } });
     await user.clear(within(reservationForm).getByLabelText(/guests/i) as HTMLInputElement);
     await user.type(within(reservationForm).getByLabelText(/guests/i) as HTMLInputElement, '4');
     await user.click(within(reservationForm).getByLabelText(/i understand this is a reservation request/i));

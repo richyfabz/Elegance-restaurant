@@ -66,6 +66,7 @@ export function TestimonialCarousel() {
           <figcaption className="testimonial-carousel__caption">
             <strong>{active.name}</strong>
             <span className="muted">{active.location}</span>
+            {active.isDemo ? <span className="pill">Demo testimonial</span> : null}
             <StarRating value={active.rating} label={`${active.rating} out of 5 stars`} />
           </figcaption>
         </motion.figure>

@@ -1,4 +1,4 @@
-import type { MenuItem } from '@/types/menu';
+import { getAllMenuItems, getMenuItemById as getMenuItemByIdFromStore } from '@/utils/product';
 
 export const menuCategories = [
   'All',
@@ -14,114 +14,11 @@ export const menuCategories = [
   'Drinks',
 ] as const;
 
-export const menuItems: MenuItem[] = [
-  {
-    id: 'nigerian-jollof',
-    name: 'Nigerian Jollof with Chicken',
-    slug: 'nigerian-jollof-with-chicken',
-    description: 'Party-style jollof rice with grilled chicken, plantain, and a fresh side salad.',
-    price: 12500,
-    category: 'Rice dishes',
-    image: '/img/Nigerian%20jollof.jfif',
-    featured: true,
-    available: true,
-    spiceLevel: 1,
-    tags: ['crowd favourite', 'grilled'],
-    dietary: ['halal-friendly'],
-  },
-  {
-    id: 'party-tray',
-    name: 'Signature Party Tray',
-    slug: 'signature-party-tray',
-    description: 'A generous mixed tray of jollof, stews, and proteins for sharing.',
-    price: 32000,
-    category: 'Rice dishes',
-    image: '/img/download.webp',
-    featured: true,
-    available: true,
-    spiceLevel: 2,
-    tags: ['sharing', 'event order'],
-  },
-  {
-    id: 'suya-skewers',
-    name: 'Gizzard Shawarma Wrap',
-    slug: 'suya-skewers',
-    description: 'A generous wrap with grilled gizzard, crunchy vegetables, and house sauce.',
-    price: 8900,
-    category: 'Small chops',
-    image: '/img/download%20(3).webp',
-    featured: true,
-    available: true,
-    spiceLevel: 1,
-    tags: ['on the go'],
-  },
-  {
-    id: 'yam-stew-sauce',
-    name: 'Yam and Fish Stew Sauce',
-    slug: 'yam-and-fish-stew-sauce',
-    description: 'Soft yam with rich fish stew sauce and tender pieces of fish.',
-    price: 14500,
-    category: 'Swallows',
-    image: '/img/download%20(2).webp',
-    featured: true,
-    available: true,
-    spiceLevel: 2,
-    tags: ['classic', 'comforting'],
-  },
-  {
-    id: 'beef-spaghetti',
-    name: 'Party Stir Fry Spaghetti with Meatballs',
-    slug: 'party-stir-fry-spaghetti-with-meatballs',
-    description: 'Stir fry spaghetti tossed with pepper base, vegetables, and juicy meatballs.',
-    price: 9800,
-    category: 'Pasta',
-    image: '/img/download%20(1).webp',
-    available: true,
-    spiceLevel: 1,
-    tags: ['family style'],
-  },
-  {
-    id: 'gizzard-wrap',
-    name: 'Suya Skewers',
-    slug: 'gizzard-shawarma-wrap',
-    description: 'Peppered beef skewers with the right heat, char, and street-side aroma.',
-    price: 7600,
-    category: 'Grills',
-    image: '/img/download%20(4).webp',
-    available: true,
-    spiceLevel: 3,
-    tags: ['spicy', 'grilled'],
-  },
-  {
-    id: 'pepper-fish',
-    name: 'Char-Grilled Fish',
-    slug: 'char-grilled-fish',
-    description: 'Whole grilled fish finished with peppers, herbs, and citrus for a clean bite.',
-    price: 16800,
-    category: 'Seafood',
-    image: '/img/%D7%90%D7%95%D7%9B%D7%9C%20%D7%96%D7%94%20%D7%9B%D7%90%D7%9F.webp',
-    available: true,
-    spiceLevel: 2,
-    tags: ['whole fish', 'grilled'],
-  },
-  {
-    id: 'beans-and-plantain',
-    name: 'Beans and Plantain',
-    slug: 'beans-and-plantain',
-    description: 'Soft beans with golden plantain for a simple, hearty side plate.',
-    price: 4200,
-    category: 'Sides',
-    image: '/img/20%20Foods%20That%20Many%20People%20Associate%20With%20Family___.jfif',
-    available: true,
-    spiceLevel: 1,
-    tags: ['side', 'vegetarian'],
-    sectionNote: 'Content should be verified against the final menu list.',
-  },
-];
+export const menuItems = getAllMenuItems();
 
 export const featuredMenuIds = ['nigerian-jollof', 'party-tray', 'yam-stew-sauce', 'suya-skewers'];
 
-export const getMenuItemById = (id: string) => menuItems.find((item) => item.id === id);
+export const getMenuItemById = (id: string) => getMenuItemByIdFromStore(id);
 
 export const currencyFormatter = new Intl.NumberFormat('en-NG', {
   style: 'currency',

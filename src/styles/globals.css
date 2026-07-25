@@ -8,8 +8,8 @@ body {
   margin: 0;
   color: var(--color-charcoal);
   background:
-    radial-gradient(circle at top, rgba(197, 28, 40, 0.08), transparent 28%),
-    linear-gradient(180deg, #fffdfb 0%, #fff8f2 100%);
+    radial-gradient(circle at top, rgba(157, 23, 32, 0.1), transparent 28%),
+    linear-gradient(180deg, #fffefb 0%, #faf3ea 100%);
   font-family: var(--font-body);
   line-height: 1.55;
   min-width: 320px;
@@ -87,7 +87,7 @@ button {
 }
 
 .surface {
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(18px);
@@ -127,6 +127,6 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(197, 28, 40, 0.34);
+  outline: 3px solid rgba(157, 23, 32, 0.38);
   outline-offset: 3px;
 }

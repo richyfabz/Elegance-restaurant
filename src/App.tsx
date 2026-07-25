@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -14,6 +15,10 @@ export function App() {
   const ui = useUiState();
   const detail = ui.itemDetail;
   const closeDetail = ui.closeItemDetail;
+
+  useEffect(() => {
+    closeDetail();
+  }, [closeDetail, location.pathname]);
 
   return (
     <div className="site-shell">

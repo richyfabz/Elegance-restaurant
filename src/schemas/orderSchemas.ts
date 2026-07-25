@@ -1,6 +1,17 @@
 import { z } from 'zod';
+import { isReservationDateTimeAllowed, isReservationYear } from '@/utils/date';
 
 const phonePattern = /^\+?[0-9\s-]{9,}$/;
+const occasionOptions = [
+  'No special occasion',
+  'Birthday',
+  'Anniversary',
+  'Date night',
+  'Business meal',
+  'Family gathering',
+  'Celebration',
+  'Other',
+] as const;
 
 export const preOrderSchema = z
   .object({
@@ -30,12 +41,37 @@ export const reservationSchema = z.object({
   email: z.string().email('Enter a valid email address.'),
   date: z.string().min(1, 'Choose a date.'),
   time: z.string().min(1, 'Choose a time.'),
-  guests: z.coerce.number().min(1).max(20, 'We can only accept up to 20 guests online.'),
+  guests: z.coerce.number().min(1, 'Choose at least one guest.'),
   seatingPreference: z.string().min(1, 'Choose a seating preference.'),
-  occasion: z.string().min(1, 'Tell us the occasion or choose general dining.'),
+  occasion: z.enum(occasionOptions),
+  otherOccasionDetails: z.string().max(80, 'Keep the extra occasion note to 80 characters or fewer.').optional().or(z.literal('')),
   branchId: z.string().min(1, 'Choose a branch.'),
-  accessibilityNeeds: z.string().optional().or(z.literal('')),
+  accessibilityNeeds: z.string().max(50, 'Accessibility requests must be 50 characters or fewer.').optional().or(z.literal('')),
   specialRequest: z.string().optional().or(z.literal('')),
   allergyInformation: z.string().optional().or(z.literal('')),
   consent: z.literal(true, { errorMap: () => ({ message: 'Consent is required.' }) }),
+}).superRefine((value, context) => {
+  if (!isReservationYear(value.date)) {
+    context.addIssue({
+      code: 'custom',
+      message: 'Reservations are available for 2026 only.',
+      path: ['date'],
+    });
+  }
+
+  if (!isReservationDateTimeAllowed(value.date, value.time)) {
+    context.addIssue({
+      code: 'custom',
+      message: 'Choose a time within the next 48 hours and within the restaurant opening hours.',
+      path: ['time'],
+    });
+  }
+
+  if (value.occasion === 'Other' && !value.otherOccasionDetails?.trim()) {
+    context.addIssue({
+      code: 'custom',
+      message: 'Tell us a little more about the occasion.',
+      path: ['otherOccasionDetails'],
+    });
+  }
 });
