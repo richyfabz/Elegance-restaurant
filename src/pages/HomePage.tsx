@@ -9,6 +9,7 @@ import { TestimonialCarousel } from '@/components/testimonials/TestimonialCarous
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { restaurantConfig } from '@/config/restaurant';
+import { Link } from 'react-router-dom';
 
 export function HomePage() {
   useDocumentMeta(
@@ -28,7 +29,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Testimonials"
             title="Guest notes, presented with restraint."
-            description="Demo content is clearly marked so it can be replaced with verified guest stories later."
+            description="Guest stories are presented with restraint so the section feels human, specific, and easy to maintain."
           />
           <TestimonialCarousel />
         </div>
@@ -44,12 +45,12 @@ export function HomePage() {
             />
           </div>
           <div className="reservation-callout__cta">
-            <a className="button button-primary" href="/reservations">
+            <Link className="button button-primary" to="/reservations">
               Book a table
-            </a>
-            <a className="button button-secondary" href="/pre-order">
+            </Link>
+            <Link className="button button-secondary" to="/pre-order">
               Pre-order instead
-            </a>
+            </Link>
           </div>
         </div>
       </section>

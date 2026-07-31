@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { footerNavigation } from '@/config/navigation';
 import { restaurantConfig } from '@/config/restaurant';
 import { BrandMark } from '@/components/layout/BrandMark';
@@ -17,9 +18,9 @@ export function Footer() {
         <div className="stack">
           <h2 className="footer-heading">Explore</h2>
           {footerNavigation.map((item) => (
-            <a key={item.href} href={item.href}>
+            <Link key={item.href} to={item.href}>
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
         <div className="stack">

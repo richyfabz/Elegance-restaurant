@@ -12,7 +12,7 @@ type MenuItemCardProps = {
 
 export function MenuItemCard({ item }: MenuItemCardProps) {
   const { addItem } = useCart();
-  const openDetail = useUiState().openItemDetail;
+  const { openItemDetail, openCartDrawer } = useUiState();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -21,8 +21,8 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
       whileHover={reduceMotion ? undefined : { y: -4 }}
       transition={{ duration: motionTokens.durationFast }}
     >
-      <button type="button" className="menu-card__image-button" onClick={() => openDetail(item)} aria-label={`View ${item.name}`}>
-        <img src={item.image} alt="" className="menu-card__image" />
+      <button type="button" className="menu-card__image-button" onClick={() => openItemDetail(item)} aria-label={`View ${item.name}`}>
+        <img src={item.image} alt={item.name} className="menu-card__image" />
       </button>
       <div className="menu-card__content stack">
         <div className="cluster menu-card__meta">
@@ -44,11 +44,19 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
         <div className="menu-card__bottom">
           <strong>{currencyFormatter.format(item.price)}</strong>
           <div className="cluster">
-            <button className="button button-secondary" type="button" onClick={() => openDetail(item)}>
+            <button className="button button-secondary" type="button" onClick={() => openItemDetail(item)}>
               <Info size={16} />
               Details
             </button>
-            <button className="button button-primary" type="button" disabled={!item.available} onClick={() => addItem(item)}>
+            <button
+              className="button button-primary"
+              type="button"
+              disabled={!item.available}
+              onClick={() => {
+                addItem(item);
+                openCartDrawer();
+              }}
+            >
               <ShoppingBag size={16} />
               Add
             </button>

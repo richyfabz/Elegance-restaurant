@@ -15,8 +15,8 @@ export function AboutPage() {
             <p className="muted">Ingredient quality, warm service, and a food-first layout that keeps the website calm and easy to use.</p>
           </article>
           <article className="card note-card">
-            <h2>Content note</h2>
-            <p className="muted">Business facts are intentionally centralised in configuration while placeholders remain clearly marked for later replacement.</p>
+            <h2>Content model</h2>
+            <p className="muted">Business facts stay centralised in configuration so contact details, branch information, and service notes can be updated cleanly.</p>
           </article>
         </div>
       </div>

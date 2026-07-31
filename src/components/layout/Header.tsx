@@ -132,12 +132,12 @@ export function Header() {
           </AnimatePresence>
         </div>
         <div className="site-header__actions">
-          <a className="button button-secondary site-header__desktop-cta" href="/menu">
+          <Link className="button button-secondary site-header__desktop-cta" to="/menu">
             {buttonLabel}
-          </a>
-          <a className="button button-primary site-header__desktop-cta" href="/reservations">
+          </Link>
+          <Link className="button button-primary site-header__desktop-cta" to="/reservations">
             Book a Table
-          </a>
+          </Link>
           <button className="icon-button" type="button" onClick={openCartDrawer} aria-label={`Open cart with ${cartCount} items`}>
             <ShoppingBag size={18} />
             <span className="icon-button__count" aria-hidden="true">
@@ -219,12 +219,12 @@ export function Header() {
                 ))}
               </nav>
               <div className="mobile-menu__actions">
-                <a className="button button-secondary" href="/menu" onClick={closeMobileMenu}>
+                <Link className="button button-secondary" to="/menu" onClick={closeMobileMenu}>
                   {buttonLabel}
-                </a>
-                <a className="button button-primary" href="/reservations" onClick={closeMobileMenu}>
+                </Link>
+                <Link className="button button-primary" to="/reservations" onClick={closeMobileMenu}>
                   Book a Table
-                </a>
+                </Link>
                 {currentUser ? (
                   <>
                     <Link className="button button-secondary" to="/account" onClick={closeMobileMenu}>

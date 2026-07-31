@@ -14,7 +14,7 @@ export function SignatureDishes() {
         <SectionHeading
           eyebrow="Signature dishes"
           title="The dishes guests return for."
-          description="A concise edit of the menu, chosen to show the range of our kitchens from jollof and swallows to grills and sharing trays."
+          description="A concise edit of the menu, chosen to show the range of the kitchen from jollof and swallows to grills and sharing trays."
         />
         <MenuGrid items={items} />
       </div>

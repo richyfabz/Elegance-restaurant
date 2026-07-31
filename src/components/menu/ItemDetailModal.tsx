@@ -5,6 +5,7 @@ import type { MenuItem } from '@/types/menu';
 import { currencyFormatter } from '@/data/menu';
 import { motionTokens } from '@/config/restaurant';
 import { useCart } from '@/state/cart';
+import { useUiState } from '@/state/ui';
 import { useScrollLock } from '@/hooks/useScrollLock';
 
 type ItemDetailModalProps = {
@@ -15,6 +16,7 @@ type ItemDetailModalProps = {
 export function ItemDetailModal({ item, onClose }: ItemDetailModalProps) {
   const reduceMotion = useReducedMotion();
   const { addItem } = useCart();
+  const { openCartDrawer } = useUiState();
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -55,7 +57,7 @@ export function ItemDetailModal({ item, onClose }: ItemDetailModalProps) {
           <button className="icon-button dialog__close" type="button" onClick={onClose} aria-label="Close item details" ref={closeRef}>
             <X size={20} />
           </button>
-          <img src={item.image} alt="" className="dialog__image" />
+          <img src={item.image} alt={item.name} className="dialog__image" />
           <div className="stack dialog__content">
             <div className="cluster">
               <span className="pill">{item.category}</span>
@@ -73,7 +75,16 @@ export function ItemDetailModal({ item, onClose }: ItemDetailModalProps) {
             <p className="muted">{item.description}</p>
             <p className="dialog__price">{currencyFormatter.format(item.price)}</p>
             <div className="cluster">
-              <button className="button button-primary" type="button" disabled={!item.available} onClick={() => addItem(item)}>
+              <button
+                className="button button-primary"
+                type="button"
+                disabled={!item.available}
+                onClick={() => {
+                  addItem(item);
+                  onClose();
+                  openCartDrawer();
+                }}
+              >
                 Add to cart
               </button>
               <button className="button button-secondary" type="button" onClick={onClose}>

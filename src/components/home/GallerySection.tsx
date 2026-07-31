@@ -3,12 +3,13 @@ import { SectionHeading } from '@/components/common/SectionHeading';
 import { motionTokens } from '@/config/restaurant';
 
 const gallery = [
-  { src: '/img/Nigerian%20jollof.jfif', alt: 'A jollof rice plate with chicken and plantain.' },
-  { src: '/img/download.webp', alt: 'A celebratory tray of Nigerian dishes laid out together.' },
-  { src: '/img/download%20(1).webp', alt: 'Pounded yam served with rich egusi soup.' },
-  { src: '/img/download%20(4).webp', alt: 'Grilled suya skewers with peppers.' },
-  { src: '/img/%D7%90%D7%95%D7%9B%D7%9C%20%D7%96%D7%94%20%D7%9B%D7%90%D7%9F.webp', alt: 'A whole grilled fish with vegetables and lemon.' },
-  { src: '/img/download%20(3).webp', alt: 'A chicken-filled wrap with vegetables and sauce.' },
+  { src: '/img/download.jfif', alt: 'A warm portrait of a guest in a bright red jacket.' },
+  {
+    src: '/img/leisure-young-long-haired-asian-woman-with-cup-sideways-camera-pointing-screen-curly-bearded-indian-man-cheerful-looking-laptop-sitting-stairs-home_259150-58771.avif',
+    alt: 'A relaxed pair seated on stairs at home with drinks and a laptop nearby.',
+  },
+  { src: '/img/istockphoto-2172317014-612x612.jpg', alt: 'A bearded guest giving a thumbs-up while holding a laptop.' },
+  { src: '/img/Homem%20bonito%20com%20um%20port%C3%A1til_%20_%20Foto%20Gr%C3%A1tis.jfif', alt: 'A smiling guest presenting a laptop during a portrait session.' },
 ];
 
 export function GallerySection() {

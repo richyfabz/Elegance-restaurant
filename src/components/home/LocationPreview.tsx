@@ -9,7 +9,7 @@ export function LocationPreview() {
         <SectionHeading
           eyebrow="Locations and delivery"
           title="Branch details are centralised, not duplicated."
-          description="Placeholders for exact business facts live in configuration so they can be replaced without editing the design system."
+          description="Branch facts live in configuration so opening hours, contact details, and directions can be updated without touching the layout."
         />
         <div className="grid-two">
           {restaurantConfig.locations.map((location) => (

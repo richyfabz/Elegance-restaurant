@@ -1,3 +1,4 @@
+import { homeStoryImage } from '@/data/homeMedia';
 import { SectionHeading } from '@/components/common/SectionHeading';
 
 export function StorySection() {
@@ -5,7 +6,7 @@ export function StorySection() {
     <section className="section">
       <div className="container story">
         <div className="story__media">
-          <img src="/img/download.webp" alt="An abundant selection of Nigerian dishes arranged for a celebration." />
+          <img src={homeStoryImage.src} alt={homeStoryImage.alt} />
         </div>
         <div className="story__content stack">
           <SectionHeading

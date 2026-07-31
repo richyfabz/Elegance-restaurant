@@ -1,3 +1,5 @@
+import { buildGoogleMapsDirectionsUrl } from '@/utils/maps';
+
 export type Branch = {
   id: string;
   name: string;
@@ -22,12 +24,12 @@ export const restaurantConfig = {
   notificationEmail: 'dammifabz@gmail.com',
   currency: 'NGN',
   socialLinks: [
-    { label: 'Instagram', href: 'https://example.com' },
-    { label: 'Facebook', href: 'https://example.com' },
-    { label: 'X', href: 'https://example.com' },
+    { label: 'Instagram', note: 'Coming soon' },
+    { label: 'Facebook', note: 'Coming soon' },
+    { label: 'X', note: 'Coming soon' },
   ],
-  heroImage: '/img/Nigerian%20jollof.jfif',
-  logoImage: '/img/elegance%20logo.jfif',
+  heroImage: '/img/download.webp',
+  logoImage: '/img/embers%20logo.jpg',
   branchSelectorLabel: 'Choose branch',
   locations: [
     {
@@ -37,7 +39,7 @@ export const restaurantConfig = {
       address: 'Address placeholder, Victoria Island, Lagos',
       phone: '+234 000 000 0000',
       whatsapp: '+234 000 000 0000',
-      directionsUrl: 'https://example.com',
+      directionsUrl: buildGoogleMapsDirectionsUrl('Address placeholder, Victoria Island, Lagos'),
       deliveryAvailable: true,
       pickupAvailable: true,
       openingHours: {
@@ -57,7 +59,7 @@ export const restaurantConfig = {
       address: 'Address placeholder, Wuse, Abuja',
       phone: '+234 000 000 0000',
       whatsapp: '+234 000 000 0000',
-      directionsUrl: 'https://example.com',
+      directionsUrl: buildGoogleMapsDirectionsUrl('Address placeholder, Wuse, Abuja'),
       deliveryAvailable: true,
       pickupAvailable: true,
       openingHours: {

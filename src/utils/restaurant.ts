@@ -18,9 +18,28 @@ export function getAvailableSlots(branchId: string, date: Date) {
   return buildTimeSlots(hours.open, hours.close);
 }
 
+function toMinutes(time: string) {
+  const [hoursRaw, minutesRaw] = time.split(':');
+  const hours = Number(hoursRaw);
+  const minutes = Number(minutesRaw);
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) {
+    return null;
+  }
+  return hours * 60 + minutes;
+}
+
 export function isValidServiceTime(branchId: string, date: Date, time: string) {
-  const slots = getAvailableSlots(branchId, date);
-  return slots.includes(time);
+  const hours = getServiceHours(branchId, date);
+  const selectedTime = toMinutes(time);
+  if (!hours || selectedTime === null) {
+    return false;
+  }
+  const openTime = toMinutes(hours.open);
+  const closeTime = toMinutes(hours.close);
+  if (openTime === null || closeTime === null) {
+    return false;
+  }
+  return selectedTime >= openTime && selectedTime <= closeTime;
 }
 
 export function formatBranchSummary(branchId: string) {

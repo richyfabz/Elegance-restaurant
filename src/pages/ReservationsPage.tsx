@@ -12,7 +12,7 @@ export function ReservationsPage() {
         <SectionHeading
           eyebrow="Reservations"
           title="Request a table."
-          description="Choose your time, guest count, seating preference, and any special needs. We will never present this request as a confirmed booking."
+          description="Choose or type your time, guest count, seating preference, and any special needs. We will never present this request as a confirmed booking."
         />
         <div className="grid-two">
           <div className="stack">

@@ -43,9 +43,9 @@ export const menuItems: MenuItem[] = [
     tags: ['sharing', 'event order'],
   },
   {
-    id: 'suya-skewers',
+    id: 'gizzard-wrap',
     name: 'Gizzard Shawarma Wrap',
-    slug: 'suya-skewers',
+    slug: 'gizzard-shawarma-wrap',
     description: 'A generous wrap with grilled gizzard, crunchy vegetables, and house sauce.',
     price: 8900,
     category: 'Small chops',
@@ -56,10 +56,10 @@ export const menuItems: MenuItem[] = [
     tags: ['on the go'],
   },
   {
-    id: 'yam-stew-sauce',
-    name: 'Yam and Fish Stew Sauce',
-    slug: 'yam-and-fish-stew-sauce',
-    description: 'Soft yam with rich fish stew sauce and tender pieces of fish.',
+    id: 'pounded-yam-fish-stew',
+    name: 'Pounded Yam with Fish Stew',
+    slug: 'pounded-yam-with-fish-stew',
+    description: 'Soft pounded yam served with rich fish stew and tender pieces of fish.',
     price: 14500,
     category: 'Swallows',
     image: '/img/download%20(2).webp',
@@ -81,9 +81,9 @@ export const menuItems: MenuItem[] = [
     tags: ['family style'],
   },
   {
-    id: 'gizzard-wrap',
+    id: 'suya-skewers',
     name: 'Suya Skewers',
-    slug: 'gizzard-shawarma-wrap',
+    slug: 'suya-skewers',
     description: 'Peppered beef skewers with the right heat, char, and street-side aroma.',
     price: 7600,
     category: 'Grills',
@@ -93,33 +93,20 @@ export const menuItems: MenuItem[] = [
     tags: ['spicy', 'grilled'],
   },
   {
-    id: 'pepper-fish',
-    name: 'Char-Grilled Fish',
-    slug: 'char-grilled-fish',
-    description: 'Whole grilled fish finished with peppers, herbs, and citrus for a clean bite.',
+    id: 'family-feast-tray',
+    name: 'Family Feast Tray',
+    slug: 'family-feast-tray',
+    description: 'A generous spread of rice, stews, and proteins for sharing across the table.',
     price: 16800,
-    category: 'Seafood',
+    category: 'Rice dishes',
     image: '/img/%D7%90%D7%95%D7%9B%D7%9C%20%D7%96%D7%94%20%D7%9B%D7%90%D7%9F.webp',
     available: true,
-    spiceLevel: 2,
-    tags: ['whole fish', 'grilled'],
-  },
-  {
-    id: 'beans-and-plantain',
-    name: 'Beans and Plantain',
-    slug: 'beans-and-plantain',
-    description: 'Soft beans with golden plantain for a simple, hearty side plate.',
-    price: 4200,
-    category: 'Sides',
-    image: '/img/20%20Foods%20That%20Many%20People%20Associate%20With%20Family___.jfif',
-    available: true,
     spiceLevel: 1,
-    tags: ['side', 'vegetarian'],
-    sectionNote: 'Content should be verified against the final menu list.',
+    tags: ['sharing', 'family style'],
   },
 ];
 
-export const featuredMenuIds = ['nigerian-jollof', 'party-tray', 'yam-stew-sauce', 'suya-skewers'];
+export const featuredMenuIds = ['nigerian-jollof', 'pounded-yam-fish-stew', 'gizzard-wrap', 'suya-skewers'];
 
 export const getMenuItemById = (id: string) => menuItems.find((item) => item.id === id);
 

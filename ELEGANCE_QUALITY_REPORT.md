@@ -1,49 +1,58 @@
 # Elegance Final Quality Report
 
-## Build
-- Commit: Unavailable in this workspace
-- Date: 2026-07-24
+## Context
+- Repository checkpoint: `87c0d01e0d442b0e70c4c38e6866b80465a7e455`
+- Auditor: Bootstrap validation runner
 - Environment: Local Windows workspace
-- Build status: Pass
-- Test status: Pass
 
-## Scores
+## Validation
+| Command | Result | Evidence |
+|---|---|---|
+| `npm run lint` | PASS | Exit status 0 |
+| `npm run typecheck` | PASS | Exit status 0 |
+| `npm run test` | PASS | Exit status 0, 10 tests passed |
+| `npm run build` | PASS | Exit status 0 |
+
+## Gates
+| Gate | Result | Evidence |
+|---|---|---|
+| Validation | Pass | lint/typecheck/test/build all passed |
+| Requirements | Blocked | Browser-level release checks remain unverified |
+| Known findings | Pass for automated fixes, blocked for browser verification | `src/state/ui.tsx`, `src/components/menu/MenuItemCard.tsx`, `src/components/menu/ItemDetailModal.tsx`, `src/pages/HomePage.tsx`, `src/tests/app.test.tsx` |
+| Functional | Blocked | No usable browser automation tool available in workspace |
+| Accessibility | Blocked | Not browser-verified |
+| Responsive | Blocked | Not browser-verified |
+| Visual and motion | Blocked | Not browser-verified |
+| Architecture and integrity | Pass for code inspection | State, data, and validation layers remain structured and typed |
+| Performance | Blocked | Not measured in browser |
+| SEO and local | Blocked | Not browser-verified |
+
+## Specialist scores
 | Area | Score | Weight | Weighted result |
 |---|---:|---:|---:|
-| Creative Direction | N/A | 15% | N/A |
-| Motion Direction | N/A | 15% | N/A |
-| UX and Conversion | N/A | 13% | N/A |
-| Cuisine and Content | N/A | 7% | N/A |
-| Accessibility | N/A | 13% | N/A |
-| Responsive/Cross-browser | N/A | 10% | N/A |
-| Front-end Architecture | N/A | 10% | N/A |
-| Performance | N/A | 8% | N/A |
-| Data Integrity/Security | N/A | 5% | N/A |
-| Testing | N/A | 4% | N/A |
+| Automated validation | 100 | 100% of available automated checks | 100 |
 
-## Core Journey Results
-| Journey | Desktop | Mobile | Keyboard | Result |
-|---|---|---|---|---|
-| Pre-order pickup | Verified by automated tests | Not browser-verified | Verified by tests | Pass in tests |
-| Delivery | Implemented | Not browser-verified | Partially covered | Not fully verified |
-| Table reservation | Verified by automated tests | Not browser-verified | Verified by tests | Pass in tests |
+## Core journeys
+| Journey | Result | Evidence |
+|---|---|---|
+| Homepage render | Pass in tests | `src/tests/app.test.tsx` |
+| Account create / login | Pass in tests | `src/tests/app.test.tsx` |
+| Mobile nav | Pass in tests | `src/tests/app.test.tsx` |
+| Desktop dropdown | Pass in tests | `src/tests/app.test.tsx` |
+| Menu detail / cart | Pass in tests | `src/tests/app.test.tsx` |
+| Pre-order | Pass in tests | `src/tests/app.test.tsx` |
+| Reservation | Pass in tests | `src/tests/app.test.tsx` |
+| 404 | Pass in tests | `src/tests/app.test.tsx` |
 
-## Remaining Findings
-| Severity | Finding | Owner | Status |
-|---|---|---|---|
-| Medium | Interactive desktop/mobile browser verification could not be completed because no browser automation tool is available in this workspace. | Environment | Open |
+## Open findings and accepted risks
+- Browser verification is unavailable in this workspace
 
-## Performance
-- Lighthouse Performance: Not measured
-- Accessibility: Not measured in browser
-- Best Practices: Not measured in browser
-- SEO: Not measured in browser
-- LCP: Not measured
-- CLS: Not measured
-- INP: Not measured
+## Placeholder business information
+- Placeholder phone/address/WhatsApp values remain documented in `src/config/restaurant.ts`
+- Notification email is configured to `dammifabz@gmail.com`
 
-## Release Decision
-Blocked
+## Decision
+BLOCKED
 
 ## Rationale
-The application code, tests, lint, typecheck, and production build all pass. The remaining blocker is the inability to perform the required interactive browser verification in this workspace because no browser automation tool is installed or exposed to the agent. I have documented the implementation status and validation results in `ELEGANCE_PROGRESS.md`.
+The codebase is currently healthy from an automated standpoint, and the targeted regressions were repaired. The release cannot be approved honestly because the required interactive browser verification at desktop and mobile sizes is not possible in this workspace without a usable browser automation tool.

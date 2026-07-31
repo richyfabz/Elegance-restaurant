@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/menu</loc></url>
-  <url><loc>/pre-order</loc></url>
-  <url><loc>/reservations</loc></url>
-  <url><loc>/delivery</loc></url>
-  <url><loc>/about</loc></url>
-  <url><loc>/contact</loc></url>
-  <url><loc>/privacy</loc></url>
-  <url><loc>/terms</loc></url>
+  <url><loc>https://elegance.example/</loc></url>
+  <url><loc>https://elegance.example/menu</loc></url>
+  <url><loc>https://elegance.example/pre-order</loc></url>
+  <url><loc>https://elegance.example/reservations</loc></url>
+  <url><loc>https://elegance.example/delivery</loc></url>
+  <url><loc>https://elegance.example/about</loc></url>
+  <url><loc>https://elegance.example/contact</loc></url>
+  <url><loc>https://elegance.example/privacy</loc></url>
+  <url><loc>https://elegance.example/terms</loc></url>
 </urlset>

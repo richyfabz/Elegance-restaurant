@@ -6,6 +6,7 @@ import { SkipLink } from '@/components/layout/SkipLink';
 import { AppRoutes } from '@/router';
 import { CartDrawer } from '@/components/order/CartDrawer';
 import { ItemDetailModal } from '@/components/menu/ItemDetailModal';
+import { WhatsAppAssistant } from '@/components/support/WhatsAppAssistant';
 import { useUiState } from '@/state/ui';
 
 export function App() {
@@ -34,6 +35,7 @@ export function App() {
         </AnimatePresence>
       </main>
       <Footer />
+      <WhatsAppAssistant />
       <CartDrawer />
       <AnimatePresence>
         {detail ? <ItemDetailModal item={detail} onClose={closeDetail} /> : null}

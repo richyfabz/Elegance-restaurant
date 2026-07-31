@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { reservationSchema } from '@/schemas/orderSchemas';
 import { restaurantConfig } from '@/config/restaurant';
 import { reservationService } from '@/services/orderService';
-import { getAvailableSlots, getBranch, isValidServiceTime } from '@/utils/restaurant';
+import { getAvailableSlots, getBranch, getServiceHours, isValidServiceTime } from '@/utils/restaurant';
 import { isPastDate } from '@/utils/date';
 import { openMailDraft } from '@/utils/email';
 
@@ -66,6 +66,13 @@ export function ReservationForm() {
     return getAvailableSlots(branchId, new Date(`${date}T12:00:00`));
   }, [branchId, date]);
 
+  const serviceHours = useMemo(() => {
+    if (!date || isPastDate(date)) {
+      return null;
+    }
+    return getServiceHours(branchId, new Date(`${date}T12:00:00`));
+  }, [branchId, date]);
+
   const suggestedSlots = useMemo(() => slots.slice(0, Math.min(slots.length, guests > 8 ? 3 : 5)), [guests, slots]);
 
   const onSubmit = handleSubmit(async (values) => {
@@ -74,7 +81,7 @@ export function ReservationForm() {
       return;
     }
     if (!isValidServiceTime(values.branchId, new Date(`${values.date}T12:00:00`), values.time)) {
-      setError('time', { type: 'validate', message: 'This slot is unavailable. Choose another suggested time.' });
+      setError('time', { type: 'validate', message: 'Choose a time within opening hours for the selected branch.' });
       return;
     }
     setSubmitting(true);
@@ -132,14 +139,15 @@ export function ReservationForm() {
         </label>
         <label className="field">
           <span>Time</span>
-          <select {...register('time')}>
-            <option value="">Choose a time</option>
-            {slots.map((slot) => (
-              <option key={slot} value={slot}>
-                {slot}
-              </option>
-            ))}
-          </select>
+          <input
+            {...register('time')}
+            type="time"
+            step={300}
+            min={serviceHours?.open}
+            max={serviceHours?.close}
+            placeholder="18:45"
+          />
+          <small className="field__help">Type any time that works for you within opening hours.</small>
           {errors.time ? <small className="field__error">{errors.time.message}</small> : null}
         </label>
         <label className="field">
@@ -190,7 +198,7 @@ export function ReservationForm() {
         </label>
       </div>
       <div className="summary card">
-        <h2 className="summary__title">Available times</h2>
+        <h2 className="summary__title">Suggested times</h2>
         {suggestedSlots.length > 0 ? (
           <div className="cluster">
             {suggestedSlots.map((slot) => (
@@ -200,7 +208,7 @@ export function ReservationForm() {
             ))}
           </div>
         ) : (
-          <p className="muted">Choose a date to see available slots.</p>
+          <p className="muted">Choose a date to see suggested times.</p>
         )}
       </div>
       {formStatus ? <p className="field__error">{formStatus}</p> : null}
@@ -210,7 +218,7 @@ export function ReservationForm() {
         </button>
       </div>
       <p className="form__note muted">
-        If a slot is unavailable, we will suggest a nearby alternative instead of dropping your details.
+        If your chosen time is outside opening hours, we will ask you to adjust it instead of dropping your details.
       </p>
     </form>
   );

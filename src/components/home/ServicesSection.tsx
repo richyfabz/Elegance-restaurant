@@ -1,4 +1,5 @@
 import { ArrowRight, CalendarDays, Soup, Truck, UtensilsCrossed } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SectionHeading } from '@/components/common/SectionHeading';
 
 const services = [
@@ -21,14 +22,14 @@ export function ServicesSection() {
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <a key={service.title} className="service-card card" href={service.href}>
+              <Link key={service.title} className="service-card card" to={service.href}>
                 <Icon size={22} />
                 <strong>{service.title}</strong>
                 <p className="muted">{service.text}</p>
                 <span className="service-card__link">
                   Continue <ArrowRight size={14} />
                 </span>
-              </a>
+              </Link>
             );
           })}
         </div>

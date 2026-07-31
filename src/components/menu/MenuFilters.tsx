@@ -19,6 +19,7 @@ export function MenuFilters({ search, category, spice, dietary, onSearch, onCate
     <div className="menu-filters card">
       <label className="search-field">
         <Search size={16} />
+        <span className="visually-hidden">Search dishes</span>
         <input value={search} onChange={(event) => onSearch(event.target.value)} placeholder="Search dishes" />
       </label>
       <div className="menu-filters__selects">

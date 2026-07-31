@@ -1,10 +1,12 @@
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { BranchMapCard } from '@/components/common/BranchMapCard';
 import { deliveryFaqs } from '@/data/faqs';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { restaurantConfig } from '@/config/restaurant';
+import { Link } from 'react-router-dom';
 
 export function DeliveryPage() {
-  useDocumentMeta(`Delivery | ${restaurantConfig.name}`, 'Understand delivery coverage, hours, notes, and minimum-order placeholders.');
+  useDocumentMeta(`Delivery | ${restaurantConfig.name}`, 'Understand delivery coverage, hours, notes, and branch availability.');
 
   return (
     <section className="section">
@@ -12,7 +14,7 @@ export function DeliveryPage() {
         <SectionHeading
           eyebrow="Delivery"
           title="Doorstep delivery, explained clearly."
-          description="Commercial details stay editable in one place so the page does not pretend to know facts that still need operational confirmation."
+          description="Commercial details stay editable in one place, so the page stays honest while branch-level delivery rules remain easy to update."
         />
         <div className="grid-two">
           <article className="card note-card">
@@ -31,7 +33,7 @@ export function DeliveryPage() {
         <div className="grid-two">
           <article className="card note-card">
             <h2>Hours and fees</h2>
-            <p className="muted">Minimum order and delivery fee logic remain placeholders until commercial rules are finalised.</p>
+            <p className="muted">Minimum order values and delivery fee logic are configured separately from the page so they can change without a redesign.</p>
           </article>
           <article className="card note-card">
             <h2>Special handling</h2>
@@ -49,9 +51,17 @@ export function DeliveryPage() {
             ))}
           </div>
         </div>
-        <a className="button button-primary" href="/pre-order">
+        <div className="stack">
+          <h2 className="section-title">Branch maps</h2>
+          <div className="grid-two">
+            {restaurantConfig.locations.map((location) => (
+              <BranchMapCard key={location.id} branch={location} />
+            ))}
+          </div>
+        </div>
+        <Link className="button button-primary" to="/pre-order">
           Start a delivery request
-        </a>
+        </Link>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Clock3, Star, Truck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { motionTokens, restaurantConfig } from '@/config/restaurant';
 
 export function Hero() {
@@ -51,12 +52,12 @@ export function Hero() {
               show: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : motionTokens.durationBase } },
             }}
           >
-            <a className="button button-primary" href="/menu">
+            <Link className="button button-primary" to="/menu">
               Explore menu <ArrowRight size={16} />
-            </a>
-            <a className="button button-secondary" href="/reservations">
+            </Link>
+            <Link className="button button-secondary" to="/reservations">
               Reserve a table
-            </a>
+            </Link>
           </motion.div>
           <motion.div
             className="hero__trust card"
@@ -87,7 +88,11 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: reduceMotion ? 0 : motionTokens.durationSlow, ease: motionTokens.easeOut }}
         >
-          <img src={restaurantConfig.heroImage} alt="A plated Nigerian jollof rice dish with chicken and plantain." className="hero__image" />
+          <img
+            src={restaurantConfig.heroImage}
+            alt="A generous Nigerian party tray with jollof rice, grilled chicken, plantain, and salad."
+            className="hero__image"
+          />
           <motion.div
             className="hero__panel card"
             animate={

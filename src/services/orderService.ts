@@ -25,7 +25,7 @@ export interface ReservationService {
 
 export const orderService: OrderService = {
   async createPreOrder(_payload) {
-    await delay(700);
+    await delay(450);
     return {
       reference: createReference('ORD'),
       message: 'Your pre-order request has been received and is being prepared for review.',
@@ -35,7 +35,7 @@ export const orderService: OrderService = {
 
 export const reservationService: ReservationService = {
   async createReservation(_payload) {
-    await delay(700);
+    await delay(450);
     return {
       reference: createReference('RES'),
       message: 'Your reservation request has been received and is awaiting confirmation.',

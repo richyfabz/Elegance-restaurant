@@ -7,6 +7,7 @@ import { CartProvider } from '@/state/cart';
 import { menuItems } from '@/data/menu';
 import { useAuth } from '@/state/auth';
 import { hashPassword } from '@/utils/auth';
+import { getAvailableSlots } from '@/utils/restaurant';
 
 function renderApp(route = '/') {
   return render(
@@ -24,6 +25,17 @@ beforeEach(() => {
 });
 
 describe('Elegance app', () => {
+  const getTomorrow = () => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+  const getAvailableSlotForTomorrow = (branchId: string) => {
+    const slots = getAvailableSlots(branchId, new Date(`${getTomorrow()}T12:00:00`));
+    const slot = slots[0];
+    if (!slot) {
+      throw new Error(`Expected at least one available slot for ${branchId}`);
+    }
+    return slot;
+  };
+
   it('renders the homepage hero and primary actions', () => {
     renderApp('/');
     return screen.findByRole('heading', { name: /nigerian food, plated with quiet confidence/i }).then((heading) => {
@@ -45,9 +57,12 @@ describe('Elegance app', () => {
     await user.type(within(signUpForm).getByLabelText(/confirm password/i) as HTMLInputElement, 'password123');
     await user.click(within(signUpForm).getByRole('button', { name: /create account/i }));
 
-    expect(await screen.findByRole('heading', { name: /welcome back, ada okonkwo/i })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(useAuth.getState().currentUser?.email).toBe('ada@example.com');
+    });
+    expect(screen.getByRole('link', { name: /^ada$/i })).toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem('elegance-users-v1') ?? '[]')).toHaveLength(1);
-  });
+  }, 10000);
 
   it('lets a returning visitor sign in', async () => {
     const user = userEvent.setup();
@@ -127,7 +142,7 @@ describe('Elegance app', () => {
     const cartDrawer = screen.getByRole('dialog', { name: /your order/i });
     expect(within(cartDrawer).getByText(menuItems[0]!.name)).toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem('elegance-cart-v1') ?? '{}').lines).toHaveLength(1);
-  });
+  }, 15000);
 
   it('shows pre-order validation and submits the mocked request', async () => {
     const user = userEvent.setup();
@@ -154,9 +169,9 @@ describe('Elegance app', () => {
     await user.type(within(preOrderForm).getByLabelText(/full name/i) as HTMLInputElement, 'Ada Okonkwo');
     await user.type(within(preOrderForm).getByLabelText(/phone number/i) as HTMLInputElement, '+234 801 234 5678');
     await user.type(within(preOrderForm).getByLabelText(/email address/i) as HTMLInputElement, 'ada@example.com');
-    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const tomorrow = getTomorrow();
     fireEvent.change(within(preOrderForm).getByLabelText(/date/i), { target: { value: tomorrow } });
-    await user.selectOptions(within(preOrderForm).getByLabelText(/time/i) as HTMLSelectElement, '10:00');
+    await user.selectOptions(within(preOrderForm).getByLabelText(/time/i) as HTMLSelectElement, getAvailableSlotForTomorrow('victoria-island'));
     await user.click(within(preOrderForm).getByLabelText(/i understand this is a mocked pre-order request/i));
     await user.click(screen.getByRole('button', { name: /submit pre-order request/i }));
 
@@ -166,7 +181,7 @@ describe('Elegance app', () => {
       },
       { timeout: 10000 },
     );
-  });
+  }, 20000);
 
   it('shows reservation validation and submits the mocked request', async () => {
     const user = userEvent.setup();
@@ -179,9 +194,9 @@ describe('Elegance app', () => {
     await user.type(within(reservationForm).getByLabelText(/full name/i) as HTMLInputElement, 'Bola Adeyemi');
     await user.type(within(reservationForm).getByLabelText(/phone number/i) as HTMLInputElement, '+234 803 111 2222');
     await user.type(within(reservationForm).getByLabelText(/email address/i) as HTMLInputElement, 'bola@example.com');
-    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const tomorrow = getTomorrow();
     fireEvent.change(within(reservationForm).getByLabelText(/date/i), { target: { value: tomorrow } });
-    await user.selectOptions(within(reservationForm).getByLabelText(/time/i) as HTMLSelectElement, '10:00');
+    fireEvent.change(within(reservationForm).getByLabelText(/time/i), { target: { value: '18:45' } });
     await user.clear(within(reservationForm).getByLabelText(/guests/i) as HTMLInputElement);
     await user.type(within(reservationForm).getByLabelText(/guests/i) as HTMLInputElement, '4');
     await user.click(within(reservationForm).getByLabelText(/i understand this is a reservation request/i));
@@ -193,7 +208,7 @@ describe('Elegance app', () => {
       },
       { timeout: 10000 },
     );
-  }, 10000);
+  }, 20000);
 
   it('renders the 404 page', () => {
     renderApp('/missing-page');

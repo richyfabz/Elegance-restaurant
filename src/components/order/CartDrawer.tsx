@@ -79,7 +79,7 @@ export function CartDrawer() {
                   }
                   return (
                     <article key={line.itemId} className="cart-line card">
-                      <img src={item.image} alt="" className="cart-line__image" />
+                      <img src={item.image} alt={item.name} className="cart-line__image" />
                       <div className="stack cart-line__content">
                         <div className="cart-line__top">
                           <div>
