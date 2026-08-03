@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, beforeEach } from 'vitest';
+import { describe, expect, it, beforeEach, vi } from 'vitest';
 import { App } from '@/App';
 import { CartProvider } from '@/state/cart';
 import { menuItems } from '@/data/menu';
@@ -21,6 +21,7 @@ function renderApp(route = '/') {
 
 beforeEach(() => {
   window.localStorage.clear();
+  vi.mocked(window.scrollTo).mockClear();
   useAuth.setState({ users: [], currentUser: null, hydrated: true });
 });
 
@@ -43,6 +44,20 @@ describe('Elegance app', () => {
       expect(screen.getByRole('link', { name: /explore menu/i })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /reserve a table/i })).toBeInTheDocument();
       expect(screen.queryByText(/demo testimonial/i)).not.toBeInTheDocument();
+    });
+  });
+
+  it('scrolls to the top when navigating to a new page', async () => {
+    const user = userEvent.setup();
+    renderApp('/');
+
+    await screen.findByRole('heading', { name: /nigerian food, plated with quiet confidence/i });
+    vi.mocked(window.scrollTo).mockClear();
+
+    await user.click(screen.getByRole('link', { name: /explore menu/i }));
+
+    await waitFor(() => {
+      expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'auto' });
     });
   });
 
